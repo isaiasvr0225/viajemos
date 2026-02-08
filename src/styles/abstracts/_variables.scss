@@ -1,0 +1,81 @@
+// ===========================================
+// CSS Custom Properties (Variables)
+// ===========================================
+
+@use '../tokens/colors' as c;
+@use '../tokens/typography' as typo;
+@use '../tokens/spacing' as space;
+
+:root {
+  // Colors
+  --color-primary: #{c.$color-primary};
+  --color-primary-light: #{c.$color-primary-light};
+  --color-primary-dark: #{c.$color-primary-dark};
+  --color-secondary: #{c.$color-secondary};
+  --color-secondary-light: #{c.$color-secondary-light};
+  --color-secondary-dark: #{c.$color-secondary-dark};
+
+  // Neutral
+  --color-white: #{c.$color-white};
+  --color-gray-50: #{c.$color-gray-50};
+  --color-gray-100: #{c.$color-gray-100};
+  --color-gray-200: #{c.$color-gray-200};
+  --color-gray-300: #{c.$color-gray-300};
+  --color-gray-400: #{c.$color-gray-400};
+  --color-gray-500: #{c.$color-gray-500};
+  --color-gray-600: #{c.$color-gray-600};
+  --color-gray-700: #{c.$color-gray-700};
+  --color-gray-800: #{c.$color-gray-800};
+  --color-gray-900: #{c.$color-gray-900};
+  --color-black: #{c.$color-black};
+
+  // Semantic
+  --color-success: #{c.$color-success};
+  --color-warning: #{c.$color-warning};
+  --color-error: #{c.$color-error};
+  --color-info: #{c.$color-info};
+  --color-discount: #{c.$color-discount-bg};
+
+  // Background
+  --color-bg-primary: #{c.$color-bg-primary};
+  --color-bg-secondary: #{c.$color-bg-secondary};
+  --color-bg-card: #{c.$color-bg-card};
+  --color-bg-sidebar: #{c.$color-bg-sidebar};
+
+  // Text
+  --color-text-primary: #{c.$color-text-primary};
+  --color-text-secondary: #{c.$color-text-secondary};
+  --color-text-muted: #{c.$color-text-muted};
+  --color-text-inverse: #{c.$color-text-inverse};
+
+  // Border
+  --color-border: #{c.$color-border};
+  --color-border-light: #{c.$color-border-light};
+  --color-border-dark: #{c.$color-border-dark};
+
+  // Typography
+  --font-family-primary: #{typo.$font-family-primary};
+  --font-family-secondary: #{typo.$font-family-secondary};
+
+  // Spacing
+  --spacing-1: #{space.$spacing-1};
+  --spacing-2: #{space.$spacing-2};
+  --spacing-3: #{space.$spacing-3};
+  --spacing-4: #{space.$spacing-4};
+  --spacing-5: #{space.$spacing-5};
+  --spacing-6: #{space.$spacing-6};
+  --spacing-8: #{space.$spacing-8};
+
+  // Border Radius
+  --radius-sm: #{space.$border-radius-sm};
+  --radius-md: #{space.$border-radius-md};
+  --radius-lg: #{space.$border-radius-lg};
+  --radius-xl: #{space.$border-radius-xl};
+  --radius-full: #{space.$border-radius-full};
+
+  // Shadows
+  --shadow-sm: #{space.$shadow-sm};
+  --shadow-md: #{space.$shadow-md};
+  --shadow-lg: #{space.$shadow-lg};
+  --shadow-card: #{space.$shadow-card};
+}

@@ -1,0 +1,78 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+@use '@/styles/abstracts/animations' as anim;
+
+.sidebar {
+  background-color: c.$color-bg-sidebar;
+  border-radius: space.$border-radius-lg;
+  padding: space.$spacing-4;
+  @include anim.slide-in-right(0.1s);
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: space.$spacing-4;
+  }
+
+  &__title {
+    font-size: typo.$font-size-xl;
+    font-weight: typo.$font-weight-bold;
+    color: c.$color-secondary;
+  }
+
+  &__resultsCount {
+    font-size: typo.$font-size-sm;
+    font-style: italic;
+    color: c.$color-text-light-gray;
+  }
+
+  &__card {
+    background-color: c.$color-white;
+    border-radius: space.$border-radius-md;
+    padding: space.$spacing-4;
+  }
+
+  &__imageWrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: space.$spacing-4;
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: space.$spacing-3;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: space.$spacing-2;
+    color: c.$color-text-gray;
+  }
+
+  &__featureText {
+    font-size: typo.$font-size-md;
+    font-weight: typo.$font-weight-medium;
+    color: c.$color-text-gray;
+  }
+
+  &__infoIcon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}

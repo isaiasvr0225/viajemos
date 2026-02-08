@@ -1,0 +1,92 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+
+.provider {
+  display: flex;
+  flex-direction: column;
+  gap: space.$spacing-1;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: space.$spacing-2;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: space.$spacing-1 space.$spacing-3;
+    border-radius: space.$border-radius-sm;
+    min-width: 55px;
+    height: 24px;
+
+    &--hertz {
+      background-color: c.$color-hertz-yellow;
+    }
+
+    &--avis {
+      background-color: c.$color-avis-red;
+    }
+
+    &--dollar {
+      background-color: c.$color-dollar-green;
+    }
+  }
+
+  &__logoImg {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+
+    @include mix.media-up('lg') {
+      height: 20px;
+    }
+
+    &--mobile {
+      display: block;
+
+      @include mix.media-up('lg') {
+        display: none;
+      }
+    }
+
+    &--desktop {
+      display: none;
+
+      @include mix.media-up('lg') {
+        display: block;
+      }
+    }
+  }
+
+  &__name {
+    font-size: typo.$font-size-sm;
+    font-weight: typo.$font-weight-bold;
+    line-height: 1;
+    text-transform: none;
+  }
+
+  &__location {
+    display: flex;
+    align-items: center;
+    gap: space.$spacing-1;
+    cursor: pointer;
+  }
+
+  &__locationText {
+    font-size: typo.$font-size-sm;
+    color: c.$color-text-gray;
+    transition: color 0.2s ease;
+
+    @include mix.media-up('lg') {
+      font-size: typo.$font-size-xs;
+    }
+
+    .provider__location:hover & {
+      color: c.$color-accent-blue;
+    }
+  }
+}

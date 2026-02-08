@@ -1,0 +1,193 @@
+// ===========================================
+// Mixins
+// ===========================================
+
+@use '../tokens/breakpoints' as bp;
+@use '../tokens/typography' as typo;
+@use '../tokens/spacing' as space;
+
+// ============ Responsive Breakpoints (Mobile First) ============
+
+@mixin media-up($breakpoint) {
+  $value: map-get(bp.$breakpoints, $breakpoint);
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$breakpoint}` not found.";
+  }
+}
+
+@mixin media-down($breakpoint) {
+  $value: map-get(bp.$breakpoints, $breakpoint);
+  @if $value {
+    @media (max-width: ($value - 1px)) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$breakpoint}` not found.";
+  }
+}
+
+@mixin media-between($lower, $upper) {
+  $lower-value: map-get(bp.$breakpoints, $lower);
+  $upper-value: map-get(bp.$breakpoints, $upper);
+  @if $lower-value and $upper-value {
+    @media (min-width: $lower-value) and (max-width: ($upper-value - 1px)) {
+      @content;
+    }
+  }
+}
+
+// ============ Typography ============
+
+@mixin text-style($size, $weight: typo.$font-weight-regular, $line-height: typo.$line-height-normal) {
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+}
+
+@mixin heading-1 {
+  @include text-style(typo.$font-size-3xl, typo.$font-weight-bold, typo.$line-height-tight);
+}
+
+@mixin heading-2 {
+  @include text-style(typo.$font-size-2xl, typo.$font-weight-semibold, typo.$line-height-tight);
+}
+
+@mixin heading-3 {
+  @include text-style(typo.$font-size-xl, typo.$font-weight-semibold, typo.$line-height-tight);
+}
+
+@mixin body-text {
+  @include text-style(typo.$font-size-base, typo.$font-weight-regular, typo.$line-height-normal);
+}
+
+@mixin small-text {
+  @include text-style(typo.$font-size-sm, typo.$font-weight-regular, typo.$line-height-normal);
+}
+
+@mixin caption-text {
+  @include text-style(typo.$font-size-xs, typo.$font-weight-regular, typo.$line-height-normal);
+}
+
+// ============ Flexbox ============
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// ============ Layout ============
+
+@mixin container {
+  width: 100%;
+  max-width: bp.$container-xl;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: space.$spacing-4;
+  padding-right: space.$spacing-4;
+
+  @include media-up('lg') {
+    padding-left: space.$spacing-6;
+    padding-right: space.$spacing-6;
+  }
+}
+
+// ============ Buttons ============
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: space.$spacing-2 space.$spacing-4;
+  border-radius: space.$border-radius-md;
+  font-weight: typo.$font-weight-medium;
+  font-size: typo.$font-size-md;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+// ============ Cards ============
+
+@mixin card {
+  background-color: var(--color-bg-card);
+  border-radius: space.$border-radius-2xl;
+  box-shadow: space.$shadow-card;
+  overflow: hidden;
+}
+
+// ============ Truncate Text ============
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ============ Transitions ============
+
+@mixin transition($properties: all, $duration: 0.2s, $easing: ease) {
+  transition: $properties $duration $easing;
+}
+
+// ============ Visually Hidden (Accessibility) ============
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ============ Focus Styles ============
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

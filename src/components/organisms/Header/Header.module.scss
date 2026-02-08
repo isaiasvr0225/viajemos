@@ -1,0 +1,133 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+@use '@/styles/abstracts/animations' as anim;
+
+.header {
+  background-color: c.$color-white;
+  border-bottom: 1px solid c.$color-border;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  @include anim.fade-in;
+
+  &__container {
+    @include mix.container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+
+    @include mix.media-up('lg') {
+      height: 72px;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  &__logoImg {
+    height: 28px;
+    width: auto;
+
+    @include mix.media-up('lg') {
+      height: 32px;
+    }
+  }
+
+  // Mobile compact icons (visible only on mobile)
+  &__mobileIcons {
+    display: flex;
+    align-items: center;
+    gap: space.$spacing-2;
+
+    @include mix.media-up('lg') {
+      display: none;
+    }
+  }
+
+  &__iconButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: space.$border-radius-full;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+      background-color: c.$color-gray-50;
+      transform: scale(1.1);
+    }
+  }
+
+  &__flagImg {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  // Desktop navigation
+  &__nav {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: flex;
+    }
+  }
+
+  &__navList {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: space.$spacing-4;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__navItem {
+    display: flex;
+    align-items: center;
+
+    // Separator between nav items
+    &:not(:last-child)::after {
+      content: '|';
+      margin-left: space.$spacing-4;
+      color: c.$color-border-dark;
+      font-size: typo.$font-size-sm;
+    }
+  }
+
+  &__navButton,
+  &__navLink {
+    display: flex;
+    align-items: center;
+    gap: space.$spacing-2;
+    padding: space.$spacing-2;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: c.$color-secondary;
+    text-decoration: none;
+    border-radius: space.$border-radius-sm;
+    @include mix.transition(background-color);
+
+    &:hover {
+      background-color: c.$color-gray-50;
+    }
+  }
+
+  &__navText {
+    font-size: typo.$font-size-sm;
+    font-weight: typo.$font-weight-bold;
+    color: c.$color-secondary;
+  }
+}

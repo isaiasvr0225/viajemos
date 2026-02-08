@@ -1,0 +1,296 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+
+.option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: space.$spacing-2;
+  padding: space.$spacing-3 space.$spacing-4;
+  position: relative;
+  transition: background-color 0.2s ease;
+
+  @include mix.media-up('lg') {
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: auto auto auto;
+    row-gap: space.$spacing-1;
+    column-gap: space.$spacing-4;
+    padding: space.$spacing-1 space.$spacing-3;
+    align-items: center;
+  }
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 1px;
+    background-color: c.$color-border-light;
+  }
+
+  // Hide "Sin Seguros" option in mobile
+  &--without-insurance {
+    @include mix.media-down('lg') {
+      display: none;
+    }
+
+    .option__title {
+      color: c.$color-secondary;
+    }
+
+    .option__featureText {
+      color: c.$color-text-light-gray;
+    }
+  }
+
+  &--selected {
+    background-color: rgba(c.$color-primary, 0.04);
+  }
+
+  // ── Row 1 left: Title ──
+  &__titleGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    @include mix.media-up('lg') {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0;
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  &__title {
+    font-size: typo.$font-size-sm;
+    font-weight: typo.$font-weight-bold;
+    color: c.$color-accent-blue;
+  }
+
+  &__separator {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: inline;
+      font-size: typo.$font-size-sm;
+      color: c.$color-text-gray;
+    }
+  }
+
+  &__subtitle {
+    font-size: typo.$font-size-xs;
+    font-weight: typo.$font-weight-semibold;
+    color: c.$color-text-gray;
+
+    @include mix.media-up('lg') {
+      font-size: typo.$font-size-sm;
+    }
+  }
+
+  // ── Mobile only: Price ──
+  &__mobilePrice {
+    display: flex;
+    align-items: flex-end;
+    justify-self: end;
+
+    @include mix.media-up('lg') {
+      display: none;
+    }
+  }
+
+  // ── Desktop Row 1 right: Original price + discount ──
+  &__priceTop {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: flex;
+      align-items: center;
+      gap: space.$spacing-2;
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+  }
+
+  &__strikePrice {
+    font-size: typo.$font-size-xs;
+    color: c.$color-text-light-gray;
+    text-decoration: line-through;
+  }
+
+  // ── Row 2 left: Features ──
+  &__features {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: space.$spacing-1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include mix.media-up('lg') {
+      grid-column: 1;
+      grid-row: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: space.$spacing-1 space.$spacing-3;
+    }
+  }
+
+  &__feature {
+    display: inline-flex;
+    align-items: center;
+    gap: space.$spacing-1;
+  }
+
+  &__featureIcon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    @include mix.media-up('lg') {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__featureText {
+    font-size: typo.$font-size-sm;
+    font-weight: typo.$font-weight-medium;
+    color: c.$color-feature-green;
+
+    @include mix.media-up('lg') {
+      font-size: typo.$font-size-xs;
+    }
+  }
+
+  // ── Desktop Row 2 right: Current price ──
+  &__priceMiddle {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: flex;
+      align-items: baseline;
+      gap: space.$spacing-1;
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+    }
+  }
+
+  &__amount {
+    font-size: typo.$font-size-lg;
+    font-weight: typo.$font-weight-bold;
+    line-height: typo.$line-height-tight;
+    color: c.$color-secondary;
+  }
+
+  &__period {
+    font-size: typo.$font-size-xs;
+    color: c.$color-text-light-gray;
+  }
+
+  // ── Mobile only: Badge row ──
+  &__mobileBadge {
+    grid-column: 1 / -1;
+
+    @include mix.media-up('lg') {
+      display: none;
+    }
+  }
+
+  // ── Row 3 left: Footer ──
+  &__footer {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: space.$spacing-3;
+
+    @include mix.media-up('lg') {
+      grid-column: 1;
+      grid-row: 3;
+    }
+  }
+
+  // ── Desktop only: Badge in footer ──
+  &__desktopBadge {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: inline;
+    }
+  }
+
+  // ── Mobile only: Button in footer ──
+  &__mobileButton {
+    margin-left: auto;
+
+    @include mix.media-up('lg') {
+      display: none;
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: space.$spacing-1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: c.$color-text-secondary;
+    transition: color 0.2s ease, gap 0.2s ease;
+
+    &:hover {
+      color: c.$color-text-primary;
+      gap: space.$spacing-2;
+    }
+  }
+
+  &__linkText {
+    font-size: typo.$font-size-sm;
+    color: c.$color-text-light-gray;
+
+    @include mix.media-up('lg') {
+      font-size: typo.$font-size-xs;
+    }
+  }
+
+  &__linkIcon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  // ── Desktop Row 3 right: Total price ──
+  &__priceBottom {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: flex;
+      grid-column: 2;
+      grid-row: 3;
+      justify-self: end;
+    }
+  }
+
+  &__totalText {
+    font-size: typo.$font-size-xs;
+    color: c.$color-secondary;
+  }
+
+  // ── Desktop: Button spanning all rows ──
+  &__buttonCol {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: flex;
+      grid-column: 3;
+      grid-row: 1 / 4;
+      align-self: center;
+    }
+  }
+}

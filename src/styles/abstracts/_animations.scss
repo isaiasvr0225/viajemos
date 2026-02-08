@@ -1,0 +1,67 @@
+// ===========================================
+// Animations
+// ===========================================
+
+// ============ Keyframes ============
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// ============ Animation Mixins ============
+
+@mixin fade-in-up($delay: 0s, $duration: 0.4s) {
+  animation: fadeInUp $duration ease-out $delay both;
+}
+
+@mixin fade-in($delay: 0s, $duration: 0.3s) {
+  animation: fadeIn $duration ease-out $delay both;
+}
+
+@mixin slide-in-right($delay: 0s, $duration: 0.3s) {
+  animation: slideInRight $duration ease-out $delay both;
+}
+
+@mixin hover-lift($y: -2px) {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY($y);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@mixin hover-scale($scale: 1.02) {
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale($scale);
+  }
+}

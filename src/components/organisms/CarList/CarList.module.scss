@@ -1,0 +1,101 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+@use '@/styles/abstracts/animations' as anim;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: space.$spacing-4;
+  @include anim.fade-in;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: space.$spacing-2;
+    background-color: c.$color-bg-highlight;
+    border-radius: 8px;
+    padding: space.$spacing-4;
+  }
+
+  &__headerLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__title {
+    font-size: typo.$font-size-2xl;
+    font-weight: typo.$font-weight-bold;
+    line-height: typo.$line-height-tight;
+    color: c.$color-secondary;
+  }
+
+  &__resultsCount {
+    font-size: typo.$font-size-sm;
+    font-style: italic;
+    color: c.$color-text-light-gray;
+  }
+
+  &__headerRight {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  &__priceLabel {
+    font-size: typo.$font-size-md;
+    font-weight: typo.$font-weight-medium;
+  }
+
+  &__priceLabelBlue {
+    color: c.$color-accent-blue;
+  }
+
+  &__priceLabelGray {
+    color: c.$color-text-gray;
+  }
+
+  &__priceRow {
+    display: flex;
+    align-items: baseline;
+    gap: space.$spacing-1;
+  }
+
+  &__priceAmount {
+    font-size: typo.$font-size-2xl;
+    font-weight: typo.$font-weight-bold;
+    line-height: typo.$line-height-tight;
+    color: c.$color-secondary;
+  }
+
+  &__pricePeriod {
+    font-size: typo.$font-size-md;
+    color: c.$color-text-light-gray;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: space.$spacing-4;
+
+    // Staggered entrance animation for cards
+    > * {
+      @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+          animation-delay: #{$i * 0.08}s;
+        }
+      }
+    }
+  }
+
+  &__empty {
+    @include mix.card;
+    padding: space.$spacing-8;
+    text-align: center;
+  }
+}

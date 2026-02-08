@@ -1,0 +1,44 @@
+// ===========================================
+// Global Styles
+// ===========================================
+
+// CSS Variables (must be first - @use rules)
+@use 'abstracts/variables';
+
+// Reset/Normalize
+@use 'base/reset';
+
+// Font is loaded via next/font/google in layout.tsx (Poppins)
+
+// Main app styles
+.app {
+  min-height: 100vh;
+  background-color: var(--color-bg-secondary);
+}
+
+// Utility classes
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
+
+  @media (min-width: 992px) {
+    padding-left: var(--spacing-6);
+    padding-right: var(--spacing-6);
+  }
+}

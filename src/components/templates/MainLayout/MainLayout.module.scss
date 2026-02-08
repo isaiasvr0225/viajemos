@@ -1,0 +1,59 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: c.$color-bg-secondary;
+
+  &__container {
+    @include mix.container;
+    display: flex;
+    flex-direction: column;
+    gap: space.$spacing-4;
+    padding-top: space.$spacing-4;
+    padding-bottom: space.$spacing-8;
+    flex: 1;
+
+    @include mix.media-up('lg') {
+      gap: space.$spacing-6;
+      padding-top: space.$spacing-6;
+    }
+  }
+
+  &__topBar {
+    width: 100%;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: space.$spacing-4;
+    flex: 1;
+
+    @include mix.media-up('lg') {
+      flex-direction: row;
+      gap: space.$spacing-6;
+    }
+  }
+
+  &__sidebar {
+    display: none;
+    flex-shrink: 0;
+
+    @include mix.media-up('lg') {
+      display: block;
+      width: 280px;
+      position: sticky;
+      top: calc(72px + space.$spacing-6);
+      height: fit-content;
+    }
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+  }
+}

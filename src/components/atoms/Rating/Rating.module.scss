@@ -1,0 +1,52 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: space.$spacing-1;
+
+  &__star {
+    color: c.$color-rating-green;
+  }
+
+  &__value {
+    font-weight: typo.$font-weight-semibold;
+    color: c.$color-text-primary;
+  }
+
+  // Sizes
+  &--sm {
+    .rating__star {
+      width: 20px;
+      height: 20px;
+    }
+
+    .rating__value {
+      font-size: typo.$font-size-sm;
+    }
+  }
+
+  &--md {
+    .rating__star {
+      width: 16px;
+      height: 16px;
+    }
+
+    .rating__value {
+      font-size: typo.$font-size-md;
+    }
+  }
+
+  &--lg {
+    .rating__star {
+      width: 20px;
+      height: 20px;
+    }
+
+    .rating__value {
+      font-size: typo.$font-size-base;
+    }
+  }
+}

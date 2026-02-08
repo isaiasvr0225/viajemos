@@ -1,0 +1,115 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: space.$spacing-2;
+  background-color: c.$color-bg-highlight;
+  border-radius: 0;
+  height: 60px;
+  padding: 0 space.$spacing-4;
+
+  @include mix.media-up('lg') {
+    padding: 0 space.$spacing-6;
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    @include mix.media-up('lg') {
+      flex-direction: row;
+      align-items: baseline;
+      gap: space.$spacing-2;
+    }
+  }
+
+  &__title {
+    font-size: typo.$font-size-lg;
+    font-weight: typo.$font-weight-bold;
+    line-height: typo.$line-height-tight;
+    color: c.$color-secondary;
+  }
+
+  &__titleMobile {
+    display: block;
+
+    @include mix.media-up('lg') {
+      display: none;
+    }
+  }
+
+  &__titleDesktop {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: block;
+    }
+  }
+
+  &__resultsCount {
+    font-size: typo.$font-size-sm;
+    font-style: italic;
+    color: c.$color-text-light-gray;
+  }
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  &__priceLabel {
+    font-size: typo.$font-size-md;
+    font-weight: typo.$font-weight-medium;
+  }
+
+  &__priceLabelBlue {
+    color: c.$color-accent-blue;
+  }
+
+  &__priceLabelMobile {
+    display: inline;
+
+    @include mix.media-up('lg') {
+      display: none;
+    }
+  }
+
+  &__priceLabelDesktop {
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: inline;
+    }
+  }
+
+  &__priceLabelGray {
+    color: c.$color-text-gray;
+  }
+
+  &__priceRow {
+    display: flex;
+    align-items: baseline;
+    gap: space.$spacing-1;
+  }
+
+  &__priceAmount {
+    font-size: typo.$font-size-lg;
+    font-weight: typo.$font-weight-bold;
+    line-height: typo.$line-height-tight;
+    color: c.$color-secondary;
+  }
+
+  &__pricePeriod {
+    font-size: typo.$font-size-md;
+    color: c.$color-text-light-gray;
+  }
+}

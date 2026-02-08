@@ -1,0 +1,42 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: space.$spacing-1;
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: space.$spacing-2;
+  }
+
+  &__original {
+    font-size: typo.$font-size-sm;
+  }
+
+  &__current {
+    display: flex;
+    align-items: baseline;
+    gap: space.$spacing-1;
+  }
+
+  &__amount {
+    font-size: typo.$font-size-xl;
+    font-weight: typo.$font-weight-bold;
+    line-height: typo.$line-height-tight;
+    color: c.$color-secondary;
+
+    @include mix.media-up('lg') {
+      font-size: typo.$font-size-lg;
+    }
+  }
+
+  &__total {
+    font-size: typo.$font-size-sm;
+  }
+}

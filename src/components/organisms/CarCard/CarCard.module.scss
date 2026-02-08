@@ -1,0 +1,162 @@
+@use '@/styles/tokens/colors' as c;
+@use '@/styles/tokens/typography' as typo;
+@use '@/styles/tokens/spacing' as space;
+@use '@/styles/abstracts/mixins' as mix;
+@use '@/styles/abstracts/animations' as anim;
+
+.card {
+  @include mix.card;
+  @include anim.fade-in-up;
+  @include anim.hover-lift;
+  display: flex;
+  flex-direction: column;
+
+  @include mix.media-up('lg') {
+    flex-direction: row;
+    height: 277px;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    padding: space.$spacing-4;
+
+    @include mix.media-up('lg') {
+      flex: 0 0 40%;
+      padding: space.$spacing-3;
+      border-right: none;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 5%;
+        height: 90%;
+        width: 1px;
+        background-color: c.$color-border-light;
+      }
+    }
+  }
+
+  &__providerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: space.$spacing-2;
+    margin-bottom: space.$spacing-3;
+  }
+
+  &__securityBadge {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+
+    @include mix.media-up('lg') {
+      width: 55px;
+      height: 55px;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: row;
+    gap: space.$spacing-3;
+  }
+
+  &__imageSection {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 120px;
+
+    @include mix.media-up('sm') {
+      flex: 0 0 150px;
+    }
+
+    @include mix.media-up('lg') {
+      flex: 0 0 120px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  &__carInfo {
+    display: flex;
+    flex-direction: column;
+    gap: space.$spacing-1;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__category {
+    font-size: typo.$font-size-lg;
+    font-weight: typo.$font-weight-semibold;
+    color: c.$color-secondary;
+    display: none;
+
+    @include mix.media-up('lg') {
+      display: block;
+      font-size: typo.$font-size-md;
+    }
+  }
+
+  &__carName {
+    line-height: typo.$line-height-normal;
+  }
+
+  &__carModel {
+    font-size: 1rem;
+    font-weight: typo.$font-weight-bold;
+    color: c.$color-secondary;
+
+    @include mix.media-up('lg') {
+      font-size: typo.$font-size-sm;
+    }
+  }
+
+  &__carNameSeparator {
+    font-size: 0.75rem;
+    color: c.$color-text-gray;
+
+    @include mix.media-up('lg') {
+      font-size: typo.$font-size-xs;
+    }
+  }
+
+  &__carNameSimilar {
+    font-size: 0.75rem;
+    color: c.$color-accent-blue;
+
+    @include mix.media-up('lg') {
+      font-size: typo.$font-size-xs;
+    }
+  }
+
+  &__specs {
+    margin-top: space.$spacing-1;
+  }
+
+  &__options {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid c.$color-border-light;
+
+    @include mix.media-up('lg') {
+      border-top: none;
+      justify-content: center;
+    }
+  }
+
+}
